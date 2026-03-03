@@ -105,7 +105,6 @@ export class KalshiClient implements TradingClient {
       const response = await this.ordersApi!.createOrder({
         ticker: params.market_id,
         action: params.side === "buy" ? "buy" : "sell",
-        type: params.order_type === "market" ? "market" : "limit",
         side: "yes", // Kalshi uses yes/no, we default to yes
         count: params.size,
         ...(params.order_type === "limit" && {
